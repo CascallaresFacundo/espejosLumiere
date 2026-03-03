@@ -1,0 +1,159 @@
+/* 1. VARIABLES Y BASE */
+:root {
+    --primary-gold: #c5a059;   
+    --dark-carbon: #1a1a1a;    
+    --bg-light: #f9f9f9;       
+    --text-gray: #4a4a4a;
+    --whatsapp-green: #25d366;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--dark-carbon);
+    overflow-x: hidden;
+}
+
+/* 2. NAVEGACIÓN */
+.navbar {
+    background-color: rgba(26, 26, 26, 0.95) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Soporte Safari */
+}
+
+.navbar-brand {
+    letter-spacing: 2px;
+    color: var(--primary-gold) !important;
+}
+
+.nav-link {
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary-gold) !important;
+}
+
+/* 3. PRODUCTOS (CARDS) */
+.card {
+    border: none !important;
+    border-radius: 0; /* Estética minimalista */
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; /* Importante para que la imagen no se salga al escalar */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card-img-top {
+    height: 300px; /* Un poco más alto para lucir los espejos */
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* 4. BOTONES Y FILTROS */
+.btn-primary {
+    background-color: var(--primary-gold) !important;
+    border: none !important;
+    color: white !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #b38f4d !important;
+    transform: scale(1.05);
+}
+
+.filter-btn {
+    border-radius: 0;
+    border: 1px solid var(--dark-carbon);
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.filter-btn.active {
+    background-color: var(--dark-carbon) !important;
+    color: white !important;
+    border-color: var(--dark-carbon);
+}
+
+/* 5. ACORDEÓN (FAQ) PREMIUM */
+.accordion-item {
+    border: none !important;
+    border-bottom: 1px solid #eee !important;
+    background-color: transparent;
+}
+
+.accordion-button {
+    font-weight: 600;
+    color: var(--dark-carbon);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: transparent !important;
+    color: var(--primary-gold) !important;
+    box-shadow: none !important;
+}
+
+.accordion-button::after {
+    filter: grayscale(1); /* Hace que la flechita sea más sobria */
+}
+
+/* 6. WHATSAPP FLOTANTE */
+.btn-whatsapp {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--whatsapp-green);
+    color: white !important;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1050;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.15) rotate(5deg);
+    background-color: #128c7e;
+}
+
+/* 7. LAZY LOAD */
+.lazy {
+    opacity: 0;
+    filter: blur(5px);
+    transition: opacity 0.8s ease-in, filter 0.8s ease-in;
+}
+
+.lazy-loaded {
+    opacity: 1;
+    filter: blur(0);
+}
